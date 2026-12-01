@@ -339,6 +339,11 @@ class Store:
         refs = self.get_refs_to("water_sample", sample_id, "photo_of_sample")
         return [self.find(r["source_module"], r["source_id"]) for r in refs if self.find(r["source_module"], r["source_id"])]
 
+    def get_bankline_photos(self, bankline_id):
+        """Get photos linked to a bankline record via photo-group receipt."""
+        refs = self.get_refs_to("bankline", bankline_id, "photo_of_bankline")
+        return [self.find(r["source_module"], r["source_id"]) for r in refs if self.find(r["source_module"], r["source_id"])]
+
     def overview(self):
         with closing(self.connect()) as db:
             modules = []

@@ -50,10 +50,25 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="row in rows" :key="String(row.id)" :data-testid="`row-${row.id}`" :data-status="String(row.status)">
+        <tr
+          v-for="row in rows"
+          :key="String(row.id)"
+          :data-testid="`row-${row.id}`"
+          :data-status="String(row.status)"
+          :class="{ 'row-focus': focusObservation === String(row.id) }"
+        >
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
+            <button
+              v-if="meta.key === 'bankline'"
+              class="link group-receipt-link"
+              type="button"
+              :data-testid="`group-receipt-${row.id}`"
+              @click="openGroupReceipt(row)"
+            >
+              图组签收
+            </button>
             <button
               v-for="action in meta.actions"
               :key="action"
@@ -99,6 +114,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 import {
   createEntry,
@@ -111,7 +127,20 @@ import type { EntryRow } from '@/data/types'
 import { enqueueOffline, isOnline, getOfflineQueue, syncOfflineQueue } from '@/utils/offline-queue'
 
 const props = defineProps<{ moduleKey: string }>()
+const route = useRoute()
+const router = useRouter()
 const meta = moduleMeta(props.moduleKey)
+const focusObservation = computed(() => {
+  const query = route.query.observation
+  return Array.isArray(query) ? String(query[0] ?? '') : String(query ?? '')
+})
+
+function openGroupReceipt(row: EntryRow) {
+  void router.push({
+    path: '/bankline-photo-group',
+    query: { observation: String(row.id) },
+  })
+}
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')
@@ -245,3 +274,14 @@ onUnmounted(() => {
   }
 })
 </script>
+
+<style scoped>
+.data-table tr.row-focus td {
+  background: #fff3d6;
+  box-shadow: inset 3px 0 0 #ab6e29;
+}
+.group-receipt-link {
+  font-weight: 700;
+  color: #175849;
+}
+</style>

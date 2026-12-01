@@ -490,4 +490,7 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "生效版本": "v1.0", "备注说明": "龙子湖新增界桩"
         },
     ],
+    # 岸线图组签收单与设备待办由业务流程写入，初始为空。
+    "bankline_photo_group": [],
+    "device_todo": [],
 }

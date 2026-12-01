@@ -20,6 +20,8 @@ from app.services.warning import WarningService
 from app.services.vehicle import VehicleService
 from app.services.meeting import MeetingService
 from app.services.marker import MarkerService
+from app.services.bankline_photo_group import BanklinePhotoGroupService
+from app.services.device_todo import DeviceTodoService
 
 SERVICES: dict[str, BaseModuleService] = {
     "patrol_route": PatrolRouteService(),
@@ -40,6 +42,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "vehicle": VehicleService(),
     "meeting": MeetingService(),
     "marker": MarkerService(),
+    "bankline_photo_group": BanklinePhotoGroupService(),
+    "device_todo": DeviceTodoService(),
 }
 
 
